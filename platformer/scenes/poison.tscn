@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c8evc38jk7v10"]
+
+[ext_resource type="PackedScene" uid="uid://cbu6cnbo3l5o6" path="res://scenes/kill_zone.tscn" id="1_1tvu1"]
+[ext_resource type="Texture2D" uid="uid://qqsyx1e7v2fu" path="res://assets/sprites/world_tileset.png" id="2_1tvu1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vis5g"]
+radius = 7.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vis5g"]
+atlas = ExtResource("2_1tvu1")
+region = Rect2(111.43189, 112.13643, 17.181755, 16.055176)
+
+[node name="Poison" type="Node2D" unique_id=458257184]
+
+[node name="KillZone" parent="." unique_id=716203993 instance=ExtResource("1_1tvu1")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=2137168520]
+shape = SubResource("CircleShape2D_vis5g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=705065352]
+texture = SubResource("AtlasTexture_vis5g")
