@@ -1,5 +1,4 @@
-res://scenes/level_1.tscn
-res://scenes/enemy.tres
-res://scenes/poison.tscn
 res://scenes/player.tscn
+res://scenes/enemy.tres
 res://scripts/player.gd
+res://scenes/music.tscn

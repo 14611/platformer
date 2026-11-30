@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bd4fgamr0s365" path="res://assets/sprites/knight.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://bl3khrl7jtlwp" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="AudioStream" uid="uid://b0w6ok7nj785a" path="res://assets/sounds/jump.wav" id="3_dqkch"]
+[ext_resource type="AudioStream" uid="uid://c23qalcvknjod" path="res://assets/sounds/explosion.wav" id="4_qlg0r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -183,3 +185,25 @@ autoplay = "default"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=784926155]
 position = Vector2(0, -6)
 shape = SubResource("CircleShape2D_vis5g")
+
+[node name="Explosion" type="CPUParticles2D" parent="." unique_id=2022892601]
+position = Vector2(0, -6)
+emitting = false
+lifetime = 0.5
+one_shot = true
+emission_shape = 2
+emission_sphere_radius = 1.0
+spread = 180.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 50.0
+initial_velocity_max = 55.0
+scale_amount_max = 9.0
+color = Color(1, 0, 0, 1)
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=579921782]
+stream = ExtResource("3_dqkch")
+volume_db = -10.0
+
+[node name="ExplosionSound" type="AudioStreamPlayer" parent="." unique_id=1047373443]
+stream = ExtResource("4_qlg0r")
+volume_db = -10.0
